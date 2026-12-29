@@ -136,6 +136,13 @@ a { color: inherit; text-decoration: none; }
 /* FOOTER */
 footer { border-top: 1px solid var(--line); margin-top: 40px; }
 .foot { display: flex; justify-content: space-between; gap: 12px; padding: 22px clamp(16px, 4vw, 48px); font-size: 0.9rem; flex-wrap: wrap; }
+.foot-links { display: flex; gap: 20px; align-items: center; }
+.foot-links a { opacity: 0.75; transition: opacity 0.2s; }
+.foot-links a:hover { opacity: 1; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
 
 /* NAV ACTIONS */
 .nav-actions { display: flex; align-items: center; gap: 8px; }

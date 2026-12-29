@@ -1,0 +1,40 @@
+# Dimpal Sondarva — Student Portfolio
+
+Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design. This portfolio is for recruiters, mentors and collaborators looking for skills, projects and contact details.
+
+## About
+
+I'm Dimpal Sondarva, a 3rd-semester student at Dr. Subhash University. I keep things simple, clean, and intentional — this portfolio reflects exactly that.
+
+I'm currently building my foundations in computer studies, design thinking, and the web. I enjoy learning new tools, improving a little every day, and turning ideas into minimal, functional experiences. Open to internships, collaboration, and mentorship.
+
+## Education
+
+- **Dr. Subhash University** — Bachelor's, 3rd Semester (2024 — Present)
+
+## Skills
+
+- **Fundamentals:** HTML, CSS, Basic JavaScript
+- **Modern Stack:** React, TypeScript, Vite
+- **Tools:** VS Code, Git, GitHub, Canva
+- **Learning Next:** Responsive Design, UI Basics, Python
+
+## Projects
+
+- **Personal Portfolio v2** (Live): This website — minimal, premium, fully responsive in React + TypeScript, built with Vite.
+- **Semester Mini Project** (Coming Soon): A clean academic project slot for 3rd semester work.
+- **Design Exploration** (Coming Soon): UI experiments, layouts and aesthetic studies.
+
+## Contact
+
+Reach out for collaboration, opportunities, or just to say hi.
+
+- [GitHub](https://github.com/dimpalsondarva)
+- [LinkedIn](https://www.linkedin.com/in/dimpal-sondarva)
+- [Instagram](https://www.instagram.com/dimpal__.11)
+
+## Pages
+
+- [Home](https://www.dimpalsondarva.in/)
+- [About](https://www.dimpalsondarva.in/about/)
+- [Contact](https://www.dimpalsondarva.in/contact/)

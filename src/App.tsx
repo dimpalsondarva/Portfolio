@@ -7,8 +7,29 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
 
-export default function App() {
+export type Page = 'home' | 'about' | 'contact';
+
+function HomePage() {
+  return (
+    <>
+      <Navbar />
+      <main id="top">
+        <Hero />
+        <About />
+        <Education />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  );
+}
+
+export default function App({ page = 'home' }: { page?: Page }) {
   // Smooth in-page navigation without putting # hashes in the URL.
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -26,18 +47,7 @@ export default function App() {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
-  return (
-    <>
-      <Navbar />
-      <main id="top">
-        <Hero />
-        <About />
-        <Education />
-        <Skills />
-        <Projects />
-        <Contact />
-      </main>
-      <Footer />
-    </>
-  );
+  if (page === 'about') return <AboutPage />;
+  if (page === 'contact') return <ContactPage />;
+  return <HomePage />;
 }

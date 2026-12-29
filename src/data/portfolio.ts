@@ -15,6 +15,8 @@ export interface Project {
   status: string;
 }
 
+export const SITE_URL = 'https://www.dimpalsondarva.in';
+
 export const PROFILE = {
   name: 'Dimpal Sondarva',
   firstName: 'Dimpal',
@@ -24,6 +26,12 @@ export const PROFILE = {
   location: 'India',
   tagline:
     'Student at Dr. Subhash University — learning, building, and crafting clean, thoughtful work.',
+  intro:
+    'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design. This portfolio is for recruiters, mentors and collaborators looking for skills, projects and contact details.',
+  aboutPageIntro:
+    'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design. Read about the background, education and skills below.',
+  contactPageIntro:
+    'Contact Dimpal Sondarva about internships, collaboration or mentorship through GitHub, LinkedIn or Instagram.',
   aboutLead:
     "I'm Dimpal Sondarva, a 3rd-semester student at Dr. Subhash University. I keep things simple, clean, and intentional — this portfolio reflects exactly that.",
   aboutBody:
