@@ -155,7 +155,7 @@ export default function KeyboardHome() {
         {KEYS.map((key, index) => (
           <li key={key.letter}>
             <a
-              className="key"
+              className={`key key--${key.letter.toLowerCase()}`}
               href={key.href}
               style={{ '--i': index } as CSSProperties}
               {...(key.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
@@ -165,7 +165,7 @@ export default function KeyboardHome() {
               onFocus={(event) => focusKey(event, key.letter)}
               onBlur={() => setActive(null)}
             >
-              {key.letter}
+              <span className="key-letter">{key.letter}</span>
             </a>
             <div className="label">
               {key.title}
