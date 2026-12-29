@@ -8,6 +8,7 @@ export default function Footer() {
         <nav className="foot-links" aria-label="Footer">
           <a href="/about/">About</a>
           <a href="/contact/">Contact</a>
+          <a href="/llms.txt">llms.txt</a>
         </nav>
       </div>
     </footer>
