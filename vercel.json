@@ -1,18 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "header",
-          "key": "accept",
-          "value": ".*text/markdown.*"
-        }
-      ],
-      "destination": "/portfolio.md"
-    }
-  ],
+  "proxy": {
+    "entrypoint": "middleware.js",
+    "matcher": ["/"]
+  },
   "headers": [
     {
       "source": "/",
