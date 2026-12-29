@@ -561,7 +561,7 @@ vec3 studioLights(vec3 r) {
 }
 
 vec3 backdrop(vec3 r) {
-  return mix(vec3(0.545, 0.535, 0.525), vec3(0.985, 0.98, 0.97), smoothstep(-0.32, 0.88, r.y));
+  return mix(vec3(0.018, 0.018, 0.017), vec3(0.085, 0.084, 0.08), smoothstep(-0.32, 0.88, r.y));
 }
 
 vec3 studio(vec3 r) {
@@ -717,8 +717,9 @@ void main() {
     float contact = sdRounded2(table - vec2(0.012, 0.02), vec2(0.46), 0.2);
     float thrownShadow = sdRounded2(table - vec2(0.09, 0.16) * up - uPose[i].yz * 0.4, vec2(0.42), 0.2);
     vec3 tint = stainOf(i);
-    ground *= 1.0 - up * 0.5 * exp(-max(contact, 0.0) * 26.0) * (1.0 - tint * 0.34);
-    ground *= mix(vec3(1.0), mix(vec3(0.46), tint, 0.82), up * (0.6 + 0.3 * uPose[i].w) * smoothstep(0.34, -0.18, thrownShadow));
+    float spill = up * (0.5 + 0.3 * uPose[i].w) * smoothstep(0.34, -0.18, thrownShadow);
+    ground *= 1.0 - up * 0.72 * exp(-max(contact, 0.0) * 26.0) * (1.0 - tint * 0.34);
+    ground += tint * spill * 0.022;
   }
 
   vec3 colour = pow(ground, vec3(0.4545));
@@ -894,7 +895,7 @@ export class KeysRenderer {
     void blankTexture;
 
     const page = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);
-    const rgb = page ? page.slice(0, 3).map((part) => Number(part) / 255) : [0.945, 0.945, 0.937];
+    const rgb = page ? page.slice(0, 3).map((part) => Number(part) / 255) : [0.11, 0.11, 0.106];
     gl.uniform3f(this.program.at('uPage'), rgb[0], rgb[1], rgb[2]);
 
     this.measure();

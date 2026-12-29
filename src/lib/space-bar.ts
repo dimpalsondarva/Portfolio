@@ -12,13 +12,13 @@ const BAR_HEIGHT = 0.48;
 const CAM_C = 0.819152;
 const CAM_S = 0.573576;
 const BAR_SCREEN_HEIGHT = 2 * HALF_DEPTH * CAM_C + BAR_HEIGHT * CAM_S;
-const PAPER: [number, number, number, number] = [0.975, 0.972, 0.958, 1];
+const PAPER: [number, number, number, number] = [0.125, 0.124, 0.118, 1];
 const INKS = [
   '#3b40df',
   '#f4c744',
   '#ee5725',
   '#cbb9f4',
-  '#18171a',
+  '#f5e9d0',
   '#9bd5f6',
   '#f0a18a',
   '#f7f6f1',
@@ -61,7 +61,7 @@ vec3 studioLights(vec3 r) {
 }
 
 vec3 backdrop(vec3 r) {
-  return mix(vec3(0.545, 0.535, 0.525), vec3(0.985, 0.98, 0.97), smoothstep(-0.32, 0.88, r.y));
+  return mix(vec3(0.018, 0.018, 0.017), vec3(0.085, 0.084, 0.08), smoothstep(-0.32, 0.88, r.y));
 }
 
 vec3 grade(vec3 c) {
@@ -264,7 +264,7 @@ vec4 lookBar(vec2 at) {
   float fresnel = pow(1.0 - max(dot(-VIEW_DIR, n), 0.0), 4.0);
   vec3 mirrored = reflect(VIEW_DIR, n);
   vec3 c = insideBar(p - n * 0.006, refract(VIEW_DIR, n, 1.0 / IOR));
-  c = mix(c, backdrop(mirrored), 0.012 + 0.8 * fresnel) + (studioLights(mirrored) + stripLight(mirrored)) * (0.055 + 0.3 * fresnel);
+  c = mix(c, backdrop(mirrored), 0.012 + 0.8 * fresnel) + (studioLights(mirrored) + stripLight(mirrored)) * (0.07 + 0.36 * fresnel);
   return vec4(grade(c), 1.0);
 }
 
@@ -277,8 +277,9 @@ void main() {
   vec2 softUv = clamp((table - vec2(0.07, 0.16)) / uHalf * 0.5 + 0.5, 0.02, 0.98);
   vec3 through = pow(texture2D(uSoft, softUv).rgb, vec3(2.2));
   vec3 ground = pow(uPage, vec3(2.2));
-  ground *= 1.0 - uGrown * 0.42 * exp(-max(close, 0.0) * 26.0) * (1.0 - through * 0.5);
-  ground *= mix(vec3(1.0), mix(vec3(0.62), through, 0.8), uGrown * (0.5 + 0.3 * uLight) * smoothstep(0.3, -0.14, thrown));
+  ground *= 1.0 - uGrown * 0.62 * exp(-max(close, 0.0) * 26.0) * (1.0 - through * 0.5);
+  float spill = uGrown * (0.45 + 0.3 * uLight) * smoothstep(0.3, -0.14, thrown);
+  ground += through * spill * 0.08;
   vec3 colour = pow(ground, vec3(0.4545));
 
   vec2 bounds = uHalf * vec2(1.0, CAM_C) + vec2(0.2, 0.32);
@@ -385,7 +386,7 @@ export class SpaceBarRenderer {
   private slowMark: number | undefined;
   private area = { x: 0, y: 0, width: 1, height: 1 };
   private stand = [0, 0];
-  private page: [number, number, number] = [0.945, 0.945, 0.937];
+  private page: [number, number, number] = [0.11, 0.11, 0.106];
 
   private wave: WaveMode[] = [];
   private side = { x: 0, vx: 0, z: 0, vz: 0 };
