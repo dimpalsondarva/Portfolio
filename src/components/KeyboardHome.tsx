@@ -177,7 +177,7 @@ export default function KeyboardHome() {
           aria-label="Dimpal Sondarva, play all six keys"
           onClick={onPhotoClick}
         >
-          <img src="/avatar.svg" width={480} height={480} alt="Dimpal Sondarva" />
+          <img src="/avatar.svg?v=3" width={480} height={480} alt="Dimpal Sondarva" />
         </button>
       </div>
 
