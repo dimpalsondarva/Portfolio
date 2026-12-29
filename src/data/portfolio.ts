@@ -27,7 +27,7 @@ export const PROFILE = {
   tagline:
     'Student at Dr. Subhash University — learning, building, and crafting clean, thoughtful work.',
   intro:
-    'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design. This portfolio is for recruiters, mentors and collaborators looking for skills, projects and contact details.',
+    'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design.',
   aboutPageIntro:
     'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design. Read about the background, education and skills below.',
   contactPageIntro:
