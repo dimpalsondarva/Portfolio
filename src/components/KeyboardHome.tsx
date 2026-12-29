@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, MouseEvent, PointerEvent } from 'react';
 import { PROFILE, SOCIALS } from '../data/portfolio';
-import { playKeyboardRun, playKeyNote } from '../lib/piano';
-import {
-  playVandeMataram,
-  VANDE_MATARAM_DURATION,
-  VANDE_MATARAM_LYRICS,
-} from '../lib/vandeMataram';
+import { playKeyboardRun, playKeyNote, stopSmoothMusic, toggleSmoothMusic } from '../lib/piano';
 
 const KEYS = [
   {
@@ -74,10 +69,9 @@ const SOCIAL_PATHS: Record<string, string> = {
 export default function KeyboardHome() {
   const [active, setActive] = useState<string | null>(null);
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
-  const [lyric, setLyric] = useState<string | null>(null);
+  const [musicOn, setMusicOn] = useState(false);
   const jumpTimer = useRef<number | null>(null);
   const navTimer = useRef<number | null>(null);
-  const lyricTimers = useRef<number[]>([]);
   const rippleId = useRef(0);
   const keysRef = useRef<HTMLUListElement>(null);
 
@@ -85,7 +79,7 @@ export default function KeyboardHome() {
     return () => {
       if (jumpTimer.current) window.clearTimeout(jumpTimer.current);
       if (navTimer.current) window.clearTimeout(navTimer.current);
-      lyricTimers.current.forEach((timer) => window.clearTimeout(timer));
+      stopSmoothMusic();
     };
   }, []);
 
@@ -124,21 +118,8 @@ export default function KeyboardHome() {
     playKeys();
   };
 
-  const clearLyricTimers = () => {
-    lyricTimers.current.forEach((timer) => window.clearTimeout(timer));
-    lyricTimers.current = [];
-  };
-
-  const playVande = () => {
-    clearLyricTimers();
-    playVandeMataram();
-    setLyric(VANDE_MATARAM_LYRICS[0].text);
-    VANDE_MATARAM_LYRICS.slice(1).forEach((line) => {
-      lyricTimers.current.push(window.setTimeout(() => setLyric(line.text), line.at * 1000));
-    });
-    lyricTimers.current.push(
-      window.setTimeout(() => setLyric(null), VANDE_MATARAM_DURATION * 1000),
-    );
+  const toggleMusic = () => {
+    setMusicOn(toggleSmoothMusic());
   };
 
   const addRipple = (event: MouseEvent<HTMLButtonElement>) => {
@@ -185,8 +166,8 @@ export default function KeyboardHome() {
             data-on={active === 'space' ? '' : undefined}
             aria-hidden={active === 'space' ? undefined : true}
           >
-            <b>Vande Mataram</b>
-            <p>India&apos;s national song, played softly on the piano. Press the space bar to listen.</p>
+            <b>Space</b>
+            <p>A soft ambient loop to think to. Press the space bar to start or stop the music.</p>
           </div>
         </div>
 
@@ -250,16 +231,17 @@ export default function KeyboardHome() {
 
         <div className="spot">
           <button
-            className="space"
+            className={`space ${musicOn ? 'is-playing' : ''}`}
             type="button"
-            aria-label="Play Vande Mataram"
+            aria-label={musicOn ? 'Stop smooth music' : 'Play smooth music'}
+            aria-pressed={musicOn}
             onPointerEnter={(event) => pointerEnter(event, 'space')}
             onPointerLeave={() => setActive(null)}
             onPointerDown={(event) => {
-              if (event.button === 0) playVande();
+              if (event.button === 0) toggleMusic();
             }}
             onKeyDown={(event) => {
-              if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) playVande();
+              if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) toggleMusic();
             }}
             onFocus={(event) => focusKey(event, 'space')}
             onBlur={() => setActive(null)}
@@ -275,11 +257,8 @@ export default function KeyboardHome() {
             ))}
           </button>
           <div className="label">
-            Vande Mataram
-            <span>Press to play</span>
-          </div>
-          <div className={`vande-lyrics ${lyric ? 'show' : ''}`} aria-live="polite" aria-atomic="true">
-            {lyric ?? '\u00A0'}
+            Smooth music
+            <span>{musicOn ? 'Playing, press to stop' : 'Press to play'}</span>
           </div>
         </div>
       </div>
