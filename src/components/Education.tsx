@@ -10,8 +10,8 @@ export default function Education() {
           <div className="t-dot" />
           <div>
             <h3>{PROFILE.university}</h3>
-            <p className="muted">Bachelor&apos;s — 3rd Semester • Currently pursuing</p>
-            <span className="tag">2024 — Present</span>
+            <p className="muted">Bachelor&apos;s, 3rd Semester • Currently pursuing</p>
+            <span className="tag">2024 - Present</span>
           </div>
         </div>
       </div>

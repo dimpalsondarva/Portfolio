@@ -23,17 +23,17 @@ export const PROFILE = {
   lastName: 'Sondarva',
   role: '3rd Semester Student',
   university: 'Dr. Subhash University',
-  location: 'India',
+  location: 'Gujarat, India',
   tagline:
-    'Student at Dr. Subhash University — learning, building, and crafting clean, thoughtful work.',
+    'Student at Dr. Subhash University, learning, building, and crafting clean, thoughtful work.',
   intro:
-    'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design.',
+    'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in Gujarat, India, learning React, TypeScript and modern web design.',
   aboutPageIntro:
-    'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design. Read about the background, education and skills below.',
+    'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in Gujarat, India, learning React, TypeScript and modern web design. Read about the background, education and skills below.',
   contactPageIntro:
     'Contact Dimpal Sondarva about internships, collaboration or mentorship through GitHub, LinkedIn or Instagram.',
   aboutLead:
-    "I'm Dimpal Sondarva, a 3rd-semester student at Dr. Subhash University. I keep things simple, clean, and intentional — this portfolio reflects exactly that.",
+    "I'm Dimpal Sondarva, a 3rd-semester student at Dr. Subhash University. I keep things simple, clean, and intentional. This portfolio reflects exactly that.",
   aboutBody:
     "I'm currently building my foundations in computer studies, design thinking, and the web. I enjoy learning new tools, improving a little every day, and turning ideas into minimal, functional experiences. Open to internships, collaboration, and mentorship.",
 } as const;
@@ -60,7 +60,7 @@ export const SKILLS: SkillGroup[] = [
 
 export const PROJECTS: Project[] = [  {
     title: 'Personal Portfolio v2',
-    description: 'This website — minimal, premium, fully responsive in React + TS.',
+    description: 'This website: minimal, premium, fully responsive in React + TS.',
     stack: 'React • TypeScript • Vite',
     status: 'Live',
   },

@@ -147,7 +147,7 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; }
 /* NAV ACTIONS */
 .nav-actions { display: flex; align-items: center; gap: 8px; }
 
-/* RESPONSIVE — fluid on every screen size (grids auto-fit, no fixed columns) */
+/* RESPONSIVE - fluid on every screen size (grids auto-fit, no fixed columns) */
 @media (max-width: 640px) {
   .nav-links {
     position: fixed; inset: 64px 16px auto 16px;

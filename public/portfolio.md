@@ -1,16 +1,16 @@
-# Dimpal Sondarva — Student Portfolio
+# Dimpal Sondarva: Student Portfolio
 
-Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design.
+Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in Gujarat, India, learning React, TypeScript and modern web design.
 
 ## About
 
-I'm Dimpal Sondarva, a 3rd-semester student at Dr. Subhash University. I keep things simple, clean, and intentional — this portfolio reflects exactly that.
+I'm Dimpal Sondarva, a 3rd-semester student at Dr. Subhash University. I keep things simple, clean, and intentional. This portfolio reflects exactly that.
 
 I'm currently building my foundations in computer studies, design thinking, and the web. I enjoy learning new tools, improving a little every day, and turning ideas into minimal, functional experiences. Open to internships, collaboration, and mentorship.
 
 ## Education
 
-- **Dr. Subhash University** — Bachelor's, 3rd Semester (2024 — Present)
+- **Dr. Subhash University**: Bachelor's, 3rd Semester (2024 - Present)
 
 ## Skills
 
@@ -21,7 +21,7 @@ I'm currently building my foundations in computer studies, design thinking, and 
 
 ## Projects
 
-- **Personal Portfolio v2** (Live): This website — minimal, premium, fully responsive in React + TypeScript, built with Vite.
+- **Personal Portfolio v2** (Live): This website: minimal, premium, fully responsive in React + TypeScript, built with Vite.
 - **Semester Mini Project** (Coming Soon): A clean academic project slot for 3rd semester work.
 - **Design Exploration** (Coming Soon): UI experiments, layouts and aesthetic studies.
 

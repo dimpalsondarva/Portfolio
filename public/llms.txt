@@ -1,10 +1,10 @@
 # Dimpal Sondarva
 
-> Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in India, learning React, TypeScript and modern web design.
+> Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in Gujarat, India, learning React, TypeScript and modern web design.
 
 ## Pages
 
-- [Dimpal Sondarva — Student Portfolio](https://www.dimpalsondarva.in/): Home page with a direct introduction, education, skills, projects and contact summary.
+- [Dimpal Sondarva: Student Portfolio](https://www.dimpalsondarva.in/): Home page with a direct introduction, education, skills, projects and contact summary.
 - [About Dimpal Sondarva](https://www.dimpalsondarva.in/about/): Background, education at Dr. Subhash University and current skills.
 - [Contact Dimpal Sondarva](https://www.dimpalsondarva.in/contact/): GitHub, LinkedIn and Instagram links for internships, collaboration and mentorship.
 

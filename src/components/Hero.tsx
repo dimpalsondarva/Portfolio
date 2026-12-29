@@ -11,7 +11,7 @@ export default function Hero() {
       </p>
       <h1>
         {PROFILE.firstName} <em>{PROFILE.lastName}</em>
-        <span className="sr-only"> — Student Portfolio</span>
+        <span className="sr-only">: Student Portfolio</span>
       </h1>
       <p className="subtitle">{PROFILE.intro}</p>
       <div className="hero-actions">
