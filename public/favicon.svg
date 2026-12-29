@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2563eb"/>
-  <rect width="64" height="64" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity="0.25"/>
-  <text x="32" y="42" text-anchor="middle" font-family="Bricolage Grotesque, Inter, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" letter-spacing="-1">DS</text>
+  <rect width="64" height="64" rx="14" fill="#1a1a19"/>
+  <rect width="64" height="64" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.18"/>
+  <text x="32" y="42" text-anchor="middle" font-family="'Instrument Sans', Inter, sans-serif" font-size="26" font-weight="600" fill="#f1f1ef" letter-spacing="-1.5">DS</text>
 </svg>

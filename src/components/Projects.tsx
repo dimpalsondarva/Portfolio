@@ -8,7 +8,7 @@ export default function Projects() {
         num="04"
         title="Projects"
         action={
-          <a href="#contact" className="link">
+          <a href="/contact/" className="link">
             Suggest one →
           </a>
         }

@@ -1,11 +1,5 @@
 import { useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Education from './components/Education';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Contact from './components/Contact';
+import KeyboardHome from './components/KeyboardHome';
 import Footer from './components/Footer';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
@@ -14,18 +8,12 @@ export type Page = 'home' | 'about' | 'contact';
 
 function HomePage() {
   return (
-    <>
-      <Navbar />
-      <main id="top">
-        <Hero />
-        <About />
-        <Education />
-        <Skills />
-        <Projects />
-        <Contact />
+    <div className="home-shell">
+      <main id="top" className="home-main">
+        <KeyboardHome />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

@@ -2,15 +2,16 @@ import Navbar from '../components/Navbar';
 import About from '../components/About';
 import Education from '../components/Education';
 import Skills from '../components/Skills';
+import Projects from '../components/Projects';
 import Footer from '../components/Footer';
 import { PROFILE } from '../data/portfolio';
 
 export default function AboutPage() {
   return (
-    <>
-      <Navbar isHome={false} />
+    <div className="page-shell">
+      <Navbar />
       <main id="top">
-        <header className="hero container relative overflow-hidden">
+        <header className="hero">
           <p className="eyebrow">About</p>
           <h1>
             About <em>{PROFILE.name}</em>
@@ -20,8 +21,9 @@ export default function AboutPage() {
         <About showHeading={false} />
         <Education />
         <Skills />
+        <Projects />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -4,7 +4,7 @@
 
 ## Pages
 
-- [Dimpal Sondarva: Student Portfolio](https://www.dimpalsondarva.in/): Home page with a direct introduction, education, skills, projects and contact summary.
+- [Dimpal Sondarva: Student Portfolio](https://www.dimpalsondarva.in/): Home page with a direct introduction and keyboard-style links to about, education, skills, projects, Instagram and contact.
 - [About Dimpal Sondarva](https://www.dimpalsondarva.in/about/): Background, education at Dr. Subhash University and current skills.
 - [Contact Dimpal Sondarva](https://www.dimpalsondarva.in/contact/): GitHub, LinkedIn and Instagram links for internships, collaboration and mentorship.
 

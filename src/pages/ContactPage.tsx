@@ -5,10 +5,10 @@ import { PROFILE } from '../data/portfolio';
 
 export default function ContactPage() {
   return (
-    <>
-      <Navbar isHome={false} />
+    <div className="page-shell">
+      <Navbar />
       <main id="top">
-        <header className="hero container relative overflow-hidden">
+        <header className="hero">
           <p className="eyebrow">Contact</p>
           <h1>
             Contact <em>{PROFILE.name}</em>
@@ -18,6 +18,6 @@ export default function ContactPage() {
         <Contact showHeading={false} />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
