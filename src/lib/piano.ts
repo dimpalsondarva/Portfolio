@@ -7,7 +7,6 @@ const KEY_NOTES: Record<string, number> = {
   l: 523.25, // C5
 };
 
-const SPACE_NOTES = [130.81, 196, 261.63]; // C3, G3, C4
 const KEY_ORDER = ['d', 'i', 'm', 'p', 'a', 'l'];
 
 type AudioWindow = Window & { webkitAudioContext?: typeof AudioContext };
@@ -124,13 +123,19 @@ export function playKeyNote(letter: string) {
   scheduleNote(audio, freq, audio.currentTime + 0.006, 0.85);
 }
 
-export function playSpaceNote() {
+export interface MelodyNote {
+  freq: number;
+  at: number;
+  velocity?: number;
+}
+
+export function playMelody(notes: MelodyNote[]) {
   const audio = unlockAudio();
   if (!audio) return;
-  const base = audio.currentTime + 0.006;
-  SPACE_NOTES.forEach((freq, index) => {
-    scheduleNote(audio, freq, base + index * 0.018, 0.58);
-  });
+  const base = audio.currentTime + 0.05;
+  for (const note of notes) {
+    scheduleNote(audio, note.freq, base + note.at, note.velocity ?? 0.72);
+  }
 }
 
 export function playKeyboardRun() {

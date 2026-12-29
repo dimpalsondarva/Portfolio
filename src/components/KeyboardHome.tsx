@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, MouseEvent, PointerEvent } from 'react';
 import { PROFILE, SOCIALS } from '../data/portfolio';
-import { playKeyboardRun, playKeyNote, playSpaceNote } from '../lib/piano';
+import { playKeyboardRun, playKeyNote } from '../lib/piano';
+import {
+  playVandeMataram,
+  VANDE_MATARAM_DURATION,
+  VANDE_MATARAM_LYRICS,
+} from '../lib/vandeMataram';
 
 const KEYS = [
   {
@@ -69,8 +74,10 @@ const SOCIAL_PATHS: Record<string, string> = {
 export default function KeyboardHome() {
   const [active, setActive] = useState<string | null>(null);
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
+  const [lyric, setLyric] = useState<string | null>(null);
   const jumpTimer = useRef<number | null>(null);
   const navTimer = useRef<number | null>(null);
+  const lyricTimers = useRef<number[]>([]);
   const rippleId = useRef(0);
   const keysRef = useRef<HTMLUListElement>(null);
 
@@ -78,6 +85,7 @@ export default function KeyboardHome() {
     return () => {
       if (jumpTimer.current) window.clearTimeout(jumpTimer.current);
       if (navTimer.current) window.clearTimeout(navTimer.current);
+      lyricTimers.current.forEach((timer) => window.clearTimeout(timer));
     };
   }, []);
 
@@ -114,6 +122,23 @@ export default function KeyboardHome() {
   const onPhotoClick = () => {
     playKeyboardRun();
     playKeys();
+  };
+
+  const clearLyricTimers = () => {
+    lyricTimers.current.forEach((timer) => window.clearTimeout(timer));
+    lyricTimers.current = [];
+  };
+
+  const playVande = () => {
+    clearLyricTimers();
+    playVandeMataram();
+    setLyric(VANDE_MATARAM_LYRICS[0].text);
+    VANDE_MATARAM_LYRICS.slice(1).forEach((line) => {
+      lyricTimers.current.push(window.setTimeout(() => setLyric(line.text), line.at * 1000));
+    });
+    lyricTimers.current.push(
+      window.setTimeout(() => setLyric(null), VANDE_MATARAM_DURATION * 1000),
+    );
   };
 
   const addRipple = (event: MouseEvent<HTMLButtonElement>) => {
@@ -160,8 +185,8 @@ export default function KeyboardHome() {
             data-on={active === 'space' ? '' : undefined}
             aria-hidden={active === 'space' ? undefined : true}
           >
-            <b>Space</b>
-            <p>Goes nowhere. Press it, hold it or tap it for as long as you like.</p>
+            <b>Vande Mataram</b>
+            <p>India&apos;s national song, played softly on the piano. Press the space bar to listen.</p>
           </div>
         </div>
 
@@ -227,14 +252,14 @@ export default function KeyboardHome() {
           <button
             className="space"
             type="button"
-            aria-label="Space, just for pressing"
+            aria-label="Play Vande Mataram"
             onPointerEnter={(event) => pointerEnter(event, 'space')}
             onPointerLeave={() => setActive(null)}
             onPointerDown={(event) => {
-              if (event.button === 0) playSpaceNote();
+              if (event.button === 0) playVande();
             }}
             onKeyDown={(event) => {
-              if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) playSpaceNote();
+              if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) playVande();
             }}
             onFocus={(event) => focusKey(event, 'space')}
             onBlur={() => setActive(null)}
@@ -250,8 +275,11 @@ export default function KeyboardHome() {
             ))}
           </button>
           <div className="label">
-            Space
-            <span>Press it</span>
+            Vande Mataram
+            <span>Press to play</span>
+          </div>
+          <div className={`vande-lyrics ${lyric ? 'show' : ''}`} aria-live="polite" aria-atomic="true">
+            {lyric ?? '\u00A0'}
           </div>
         </div>
       </div>
