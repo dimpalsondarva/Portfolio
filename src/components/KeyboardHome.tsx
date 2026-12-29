@@ -1,61 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import type { CSSProperties, FocusEvent, MouseEvent, PointerEvent } from 'react';
-import { PROFILE, SOCIALS } from '../data/portfolio';
-import { playKeyboardRun, playKeyNote, stopSmoothMusic, toggleSmoothMusic } from '../lib/piano';
-
-const KEYS = [
-  {
-    letter: 'D',
-    title: 'About',
-    sub: 'Student',
-    href: '/about/',
-    saysTitle: 'About',
-    says: PROFILE.aboutLead,
-  },
-  {
-    letter: 'I',
-    title: 'Education',
-    sub: 'Dr. Subhash University',
-    href: '/about/#education',
-    saysTitle: 'Education',
-    says: "Bachelor's, 3rd semester at Dr. Subhash University in Gujarat, India (2024 - Present), building foundations in computer studies, design thinking and the web.",
-  },
-  {
-    letter: 'M',
-    title: 'Skills',
-    sub: 'React & TypeScript',
-    href: '/about/#skills',
-    saysTitle: 'Skills',
-    says: 'HTML, CSS and basic JavaScript, moving into React, TypeScript and Vite. Tools I use: VS Code, Git, GitHub and Canva.',
-  },
-  {
-    letter: 'P',
-    title: 'Projects',
-    sub: 'Portfolio v2',
-    href: '/about/#projects',
-    saysTitle: 'Projects',
-    says: 'Personal Portfolio v2 is live. A semester mini project and design explorations are coming soon.',
-  },
-  {
-    letter: 'A',
-    title: 'Instagram',
-    sub: '@dimpal__.11',
-    href: 'https://www.instagram.com/dimpal__.11',
-    external: true,
-    saysTitle: 'Instagram',
-    says: 'UI experiments, layouts and everyday learning, posted as I go.',
-  },
-  {
-    letter: 'L',
-    title: 'Contact',
-    sub: "Let's talk",
-    href: '/contact/',
-    saysTitle: 'Contact',
-    says: 'Open to internships, collaboration and mentorship. Reach out on GitHub, LinkedIn or Instagram.',
-  },
-];
-
-type KeyItem = (typeof KEYS)[number];
+import type { CSSProperties, FocusEvent, KeyboardEvent, PointerEvent } from 'react';
+import { FILMS, KEYS, PROFILE, SOCIALS, SPACE_SAYS } from '../data/portfolio';
+import { playJumpChimes } from '../lib/chime';
+import { mountHomeScene, type HomeScene } from '../lib/scene';
+import FilmDialog from './FilmDialog';
 
 const SOCIAL_PATHS: Record<string, string> = {
   GitHub:
@@ -67,94 +15,148 @@ const SOCIAL_PATHS: Record<string, string> = {
 };
 
 export default function KeyboardHome() {
-  const [active, setActive] = useState<string | null>(null);
-  const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
-  const [musicOn, setMusicOn] = useState(false);
-  const jumpTimer = useRef<number | null>(null);
-  const navTimer = useRef<number | null>(null);
-  const rippleId = useRef(0);
-  const keysRef = useRef<HTMLUListElement>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const [filmsOpen, setFilmsOpen] = useState(false);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const spaceRef = useRef<HTMLButtonElement>(null);
+  const countRef = useRef<HTMLSpanElement>(null);
+  const sceneRef = useRef<HomeScene | null>(null);
+  const overRef = useRef('');
+  const focusRef = useRef('');
+  const modalOpenRef = useRef(false);
+  const fallbackCount = useRef(0);
 
   useEffect(() => {
+    modalOpenRef.current = filmsOpen;
+  }, [filmsOpen]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const list = listRef.current;
+    const spaceButton = spaceRef.current;
+    const countEl = countRef.current;
+    if (!root || !list || !spaceButton || !countEl) return;
+
+    const keyEls = Array.from(list.querySelectorAll<HTMLElement>('.key'));
+    const scene = mountHomeScene({
+      root,
+      list,
+      keyEls,
+      keys: KEYS,
+      spaceButton,
+      countEl,
+      isModalOpen: () => modalOpenRef.current,
+    });
+    sceneRef.current = scene;
+
     return () => {
-      if (jumpTimer.current) window.clearTimeout(jumpTimer.current);
-      if (navTimer.current) window.clearTimeout(navTimer.current);
-      stopSmoothMusic();
+      if (sceneRef.current === scene) sceneRef.current = null;
+      scene.destroy();
     };
   }, []);
 
-  const pointerEnter = (event: PointerEvent<HTMLElement>, letter: string) => {
-    if (event.pointerType !== 'touch') setActive(letter);
+  const tell = () => {
+    setPreview(overRef.current || focusRef.current || null);
   };
 
-  const focusKey = (event: FocusEvent<HTMLElement>, letter: string) => {
-    if (event.currentTarget.matches(':focus-visible')) setActive(letter);
+  const enter = (event: PointerEvent<Element>, id: string) => {
+    if (event.pointerType === 'touch') return;
+    overRef.current = id;
+    tell();
   };
 
-  const playKeys = () => {
-    const keys = keysRef.current;
-    if (!keys) return;
-    if (jumpTimer.current) window.clearTimeout(jumpTimer.current);
-    keys.classList.remove('jump');
-    void keys.offsetWidth;
-    keys.classList.add('jump');
-    jumpTimer.current = window.setTimeout(() => keys.classList.remove('jump'), 1000);
+  const leave = (id: string) => {
+    if (overRef.current !== id) return;
+    overRef.current = '';
+    tell();
   };
 
-  const onKeyClick = (event: MouseEvent<HTMLAnchorElement>, key: KeyItem) => {
-    if (key.external) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    const href = key.href;
-    if (navTimer.current) window.clearTimeout(navTimer.current);
-    navTimer.current = window.setTimeout(() => {
-      navTimer.current = null;
-      window.location.assign(href);
-    }, 170);
+  const focus = (event: FocusEvent<Element>, id: string) => {
+    if (!event.currentTarget.matches(':focus-visible')) return;
+    focusRef.current = id;
+    tell();
   };
 
-  const onPhotoClick = () => {
-    playKeyboardRun();
-    playKeys();
+  const blur = (id: string) => {
+    if (focusRef.current !== id) return;
+    focusRef.current = '';
+    tell();
   };
 
-  const toggleMusic = () => {
-    setMusicOn(toggleSmoothMusic());
+  const keyDown = (event: KeyboardEvent<Element>, index: number) => {
+    if (event.key !== 'Enter' || event.repeat) return;
+    sceneRef.current?.pressKey(index, true);
   };
 
-  const addRipple = (event: MouseEvent<HTMLButtonElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX ? event.clientX - rect.left : rect.width / 2;
-    const y = event.clientY ? event.clientY - rect.top : rect.height / 2;
-    rippleId.current += 1;
-    const id = rippleId.current;
-    setRipples((current) => [...current.slice(-4), { id, x, y }]);
+  const keyUp = (event: KeyboardEvent<Element>, index: number) => {
+    if (event.key !== 'Enter') return;
+    sceneRef.current?.pressKey(index, false);
+  };
+
+  const openFilms = () => {
+    const filmIndex = Math.max(0, KEYS.findIndex((key) => key.action === 'films'));
+    sceneRef.current?.pressKey(filmIndex, false);
+    setFilmsOpen(true);
+  };
+
+  const closeFilms = () => {
+    setFilmsOpen(false);
+  };
+
+  const onPortraitClick = () => {
+    const scene = sceneRef.current;
+    if (scene) {
+      scene.portraitJump();
+      return;
+    }
+    const list = listRef.current;
+    if (list) {
+      list.classList.remove('jump');
+      void list.offsetWidth;
+      list.classList.add('jump');
+      window.setTimeout(() => list.classList.remove('jump'), 1000);
+    }
+    playJumpChimes(KEYS.length);
+  };
+
+  const onSpacePointerDown = () => {
+    // When WebGL is unavailable the button stays a normal pressable control.
+    if (rootRef.current?.dataset.barReady === '1') return;
+    spaceRef.current?.classList.add('is-down');
+  };
+
+  const onSpacePointerUp = () => {
+    spaceRef.current?.classList.remove('is-down');
+  };
+
+  const onSpaceClick = () => {
+    if (rootRef.current?.dataset.barReady === '1') return;
+    fallbackCount.current += 1;
+    const value = fallbackCount.current;
+    if (countRef.current) {
+      countRef.current.textContent = `${value} ${value === 1 ? 'press' : 'presses'}`;
+    }
   };
 
   return (
-    <div className="home">
+    <div className="home" ref={rootRef}>
       <div className="top">
-        <div className="says" data-on={active ? '' : undefined}>
+        <div className="says" data-on={preview ? '' : undefined}>
           <div className="me">
             <h1>{PROFILE.name}</h1>
-            <p>
-              I&apos;m a 3rd-semester student at <a href="/about/">{PROFILE.university}</a> in Gujarat, India,
-              learning React, TypeScript and modern web design.
-            </p>
-            <p>
-              I build simple, clean interfaces and am open to internships, collaboration and mentorship. Find me
-              on <a href="https://github.com/dimpalsondarva" target="_blank" rel="noopener">GitHub</a>,{' '}
-              <a href="https://www.linkedin.com/in/dimpal-sondarva" target="_blank" rel="noopener">LinkedIn</a> or
-              through the <a href="/contact/">contact page</a>.
-            </p>
+            {PROFILE.homeBio.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
           </div>
           {KEYS.map((key) => (
             <div
               key={key.letter}
               className="one"
               data-for={key.letter}
-              data-on={active === key.letter ? '' : undefined}
-              aria-hidden={active === key.letter ? undefined : true}
+              data-on={preview === key.letter ? '' : undefined}
+              aria-hidden={preview === key.letter ? undefined : true}
             >
               <b>{key.saysTitle}</b>
               <p>{key.says}</p>
@@ -163,47 +165,60 @@ export default function KeyboardHome() {
           <div
             className="one"
             data-for="space"
-            data-on={active === 'space' ? '' : undefined}
-            aria-hidden={active === 'space' ? undefined : true}
+            data-on={preview === 'space' ? '' : undefined}
+            aria-hidden={preview === 'space' ? undefined : true}
           >
-            <b>Space</b>
-            <p>A soft ambient loop to think to. Press the space bar to start or stop the music.</p>
+            <b>{SPACE_SAYS.title}</b>
+            <p>{SPACE_SAYS.says}</p>
           </div>
         </div>
 
         <button
           className="photo"
           type="button"
-          aria-label="Dimpal Sondarva, play all six keys"
-          onClick={onPhotoClick}
+          aria-label={`${PROFILE.name}, play all six keys`}
+          onClick={onPortraitClick}
         >
-          <img src="/avatar.svg?v=3" width={480} height={480} alt="Dimpal Sondarva" />
+          <img src={PROFILE.portrait} width={480} height={480} alt={PROFILE.name} />
         </button>
       </div>
 
-      <ul className="keys" ref={keysRef}>
+      <ul className="keys" ref={listRef}>
         {KEYS.map((key, index) => (
-          <li key={key.letter}>
-            <a
-              className={`key key--${key.letter.toLowerCase()}`}
-              href={key.href}
-              style={{ '--i': index } as CSSProperties}
-              {...(key.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              aria-label={`${key.title}, ${key.sub}`}
-              onPointerEnter={(event) => pointerEnter(event, key.letter)}
-              onPointerLeave={() => setActive(null)}
-              onPointerDown={(event) => {
-                if (event.button === 0) playKeyNote(key.letter);
-              }}
-              onKeyDown={(event) => {
-                if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) playKeyNote(key.letter);
-              }}
-              onFocus={(event) => focusKey(event, key.letter)}
-              onBlur={() => setActive(null)}
-              onClick={(event) => onKeyClick(event, key)}
-            >
-              <span className="key-letter">{key.letter}</span>
-            </a>
+          <li key={key.letter} style={{ '--i': index } as CSSProperties}>
+            {key.action === 'films' ? (
+              <button
+                className="key"
+                type="button"
+                data-letter={key.letter}
+                aria-label={`${key.title}, ${key.sub}`}
+                onClick={openFilms}
+                onPointerEnter={(event) => enter(event, key.letter)}
+                onPointerLeave={() => leave(key.letter)}
+                onFocus={(event) => focus(event, key.letter)}
+                onBlur={() => blur(key.letter)}
+                onKeyDown={(event) => keyDown(event, index)}
+                onKeyUp={(event) => keyUp(event, index)}
+              >
+                {key.letter}
+              </button>
+            ) : (
+              <a
+                className="key"
+                href={key.href}
+                data-letter={key.letter}
+                aria-label={`${key.title}, ${key.sub}`}
+                {...(key.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                onPointerEnter={(event) => enter(event, key.letter)}
+                onPointerLeave={() => leave(key.letter)}
+                onFocus={(event) => focus(event, key.letter)}
+                onBlur={() => blur(key.letter)}
+                onKeyDown={(event) => keyDown(event, index)}
+                onKeyUp={(event) => keyUp(event, index)}
+              >
+                {key.letter}
+              </a>
+            )}
             <div className="label">
               {key.title}
               <span>{key.sub}</span>
@@ -231,34 +246,27 @@ export default function KeyboardHome() {
 
         <div className="spot">
           <button
-            className={`space ${musicOn ? 'is-playing' : ''}`}
+            className="space"
             type="button"
-            aria-label={musicOn ? 'Stop smooth music' : 'Play smooth music'}
-            aria-pressed={musicOn}
-            onPointerEnter={(event) => pointerEnter(event, 'space')}
-            onPointerLeave={() => setActive(null)}
-            onPointerDown={(event) => {
-              if (event.button === 0) toggleMusic();
-            }}
-            onKeyDown={(event) => {
-              if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) toggleMusic();
-            }}
-            onFocus={(event) => focusKey(event, 'space')}
-            onBlur={() => setActive(null)}
-            onClick={addRipple}
-          >
-            {ripples.map((ripple) => (
-              <span
-                key={ripple.id}
-                className="ripple"
-                style={{ left: ripple.x, top: ripple.y }}
-                onAnimationEnd={() => setRipples((current) => current.filter((item) => item.id !== ripple.id))}
-              />
-            ))}
-          </button>
-          <div className="label">Press</div>
+            ref={spaceRef}
+            aria-label="Space, press, hold or drag to marble ink"
+            onPointerEnter={(event) => enter(event, 'space')}
+            onPointerLeave={() => leave('space')}
+            onFocus={(event) => focus(event, 'space')}
+            onBlur={() => blur('space')}
+            onPointerDown={onSpacePointerDown}
+            onPointerUp={onSpacePointerUp}
+            onPointerCancel={onSpacePointerUp}
+            onClick={onSpaceClick}
+          />
+          <div className="label">
+            Space
+            <span ref={countRef}>Press it</span>
+          </div>
         </div>
       </div>
+
+      <FilmDialog open={filmsOpen} films={FILMS} onClose={closeFilms} />
     </div>
   );
 }

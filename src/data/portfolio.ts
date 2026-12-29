@@ -15,6 +15,30 @@ export interface Project {
   status: string;
 }
 
+export interface KeyDef {
+  id: string;
+  letter: string;
+  title: string;
+  sub: string;
+  href?: string;
+  action?: 'films';
+  external?: boolean;
+  saysTitle: string;
+  says: string;
+  motif: 'orb' | 'sun' | 'tiles' | 'grid' | 'petals' | 'rays';
+  palette: { base: string; colors: string[] };
+  tone: 'light' | 'dark';
+}
+
+export interface Film {
+  title: string;
+  description: string;
+  meta: string;
+  src: string;
+  poster: string;
+  source: string;
+}
+
 export const SITE_URL = 'https://www.dimpalsondarva.in';
 
 export const PROFILE = {
@@ -24,10 +48,15 @@ export const PROFILE = {
   role: '3rd Semester Student',
   university: 'Dr. Subhash University',
   location: 'Gujarat, India',
+  portrait: '/portrait.svg',
   tagline:
     'Student at Dr. Subhash University, learning, building, and crafting clean, thoughtful work.',
   intro:
     'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in Gujarat, India, learning React, TypeScript and modern web design.',
+  homeBio: [
+    "I'm a 3rd-semester student at Dr. Subhash University in Gujarat, India, learning React, TypeScript and modern web design.",
+    'I build simple, clean interfaces and am open to internships, collaboration and mentorship.',
+  ],
   aboutPageIntro:
     'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in Gujarat, India, learning React, TypeScript and modern web design. Read about the background, education and skills below.',
   contactPageIntro:
@@ -44,6 +73,121 @@ export const SOCIALS: Social[] = [
   { label: 'Instagram', href: 'https://www.instagram.com/dimpal__.11' },
 ];
 
+export const KEYS: KeyDef[] = [
+  {
+    id: 'd',
+    letter: 'D',
+    title: 'About',
+    sub: 'Student',
+    href: '/about/',
+    saysTitle: 'About',
+    says:
+      'A 3rd-semester student at Dr. Subhash University in Gujarat, India. I care about simple, clean and intentional interfaces, and I am learning React, TypeScript and modern web design.',
+    motif: 'orb',
+    palette: { base: '#080d33', colors: ['#5f7dff', '#bcd0ff', '#1d2f9c', '#f6f8ff'] },
+    tone: 'light',
+  },
+  {
+    id: 'i',
+    letter: 'I',
+    title: 'Education',
+    sub: 'Dr. Subhash University',
+    href: '/about/#education',
+    saysTitle: 'Education',
+    says:
+      "Bachelor's, 3rd semester at Dr. Subhash University in Gujarat, India (2024 to Present). I am building foundations in computer studies, design thinking and the web.",
+    motif: 'sun',
+    palette: { base: '#260703', colors: ['#ff7a33', '#ffd4a6', '#b92d0e', '#fff1dc'] },
+    tone: 'light',
+  },
+  {
+    id: 'm',
+    letter: 'M',
+    title: 'Motion',
+    sub: 'Films',
+    action: 'films',
+    saysTitle: 'Motion',
+    says:
+      'A small gallery of original motion studies. Press to open the films, see a short piece and move through the collection without leaving the page.',
+    motif: 'tiles',
+    palette: { base: '#efe5d2', colors: ['#ffe16f', '#c5b1ff', '#97dcff', '#a5ecc1', '#ffb09b'] },
+    tone: 'dark',
+  },
+  {
+    id: 'p',
+    letter: 'P',
+    title: 'Projects',
+    sub: 'Portfolio v2',
+    href: '/about/#projects',
+    saysTitle: 'Projects',
+    says:
+      'Personal Portfolio v2 is live: this site, built with React, TypeScript, Vite and custom WebGL. A semester mini project and more design explorations are on the way.',
+    motif: 'grid',
+    palette: { base: '#090909', colors: ['#f4f4f4', '#9d9d9d', '#474747', '#1e1e1e'] },
+    tone: 'light',
+  },
+  {
+    id: 'a',
+    letter: 'A',
+    title: 'Instagram',
+    sub: '@dimpal__.11',
+    href: 'https://www.instagram.com/dimpal__.11',
+    external: true,
+    saysTitle: 'Instagram',
+    says:
+      'Design experiments, layouts and everyday learning, posted as I go. Opens Instagram in a new tab.',
+    motif: 'petals',
+    palette: { base: '#1b0c13', colors: ['#f3a6b8', '#9b4a66', '#e8c9d1', '#3a1d29'] },
+    tone: 'light',
+  },
+  {
+    id: 'l',
+    letter: 'L',
+    title: 'Contact',
+    sub: "Let's talk",
+    href: '/contact/',
+    saysTitle: 'Contact',
+    says:
+      'Open to internships, collaboration and mentorship. Reach out on GitHub, LinkedIn or Instagram, or send a note through the contact page.',
+    motif: 'rays',
+    palette: { base: '#271301', colors: ['#ffc454', '#ffe8a8', '#b16b19', '#fff7df'] },
+    tone: 'light',
+  },
+];
+
+export const SPACE_SAYS = {
+  title: 'Space',
+  says:
+    'Goes nowhere. Press, hold or drag to pour ink into the glass and stir it into marbled waves.',
+};
+
+export const FILMS: Film[] = [
+  {
+    title: 'Glass Study',
+    description: 'Light, refraction and slow movement across soft glass forms.',
+    meta: 'Motion study, 6 seconds',
+    src: '/films/glass-study.mp4',
+    poster: '/films/glass-study.jpg',
+    source: '/films/glass-study.mp4',
+  },
+  {
+    title: 'Paper Tide',
+    description: 'Marbled inks blooming and folding into one another on water.',
+    meta: 'Motion study, 6 seconds',
+    src: '/films/paper-tide.mp4',
+    poster: '/films/paper-tide.jpg',
+    source: '/films/paper-tide.mp4',
+  },
+  {
+    title: 'Light Atlas',
+    description: 'Pastel planes drifting through a quiet, bright studio.',
+    meta: 'Motion study, 6 seconds',
+    src: '/films/light-atlas.mp4',
+    poster: '/films/light-atlas.jpg',
+    source: '/films/light-atlas.mp4',
+  },
+];
+
 export const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Education', href: '#education' },
@@ -58,7 +202,8 @@ export const SKILLS: SkillGroup[] = [
   { title: 'Learning Next', items: 'Responsive Design • UI Basics • Python' },
 ];
 
-export const PROJECTS: Project[] = [  {
+export const PROJECTS: Project[] = [
+  {
     title: 'Personal Portfolio v2',
     description: 'This website: minimal, premium, fully responsive in React + TS.',
     stack: 'React • TypeScript • Vite',

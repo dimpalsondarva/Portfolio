@@ -8,6 +8,25 @@ I'm Dimpal Sondarva, a 3rd-semester student at Dr. Subhash University. I keep th
 
 I'm currently building my foundations in computer studies, design thinking, and the web. I enjoy learning new tools, improving a little every day, and turning ideas into minimal, functional experiences. Open to internships, collaboration, and mentorship.
 
+## Home page
+
+The home page is a quiet studio scene built around six glass keys that spell DIMPAL:
+
+- D: About, student at Dr. Subhash University.
+- I: Education at Dr. Subhash University.
+- M: Motion, opens a gallery of three short original films.
+- P: Projects, including Personal Portfolio v2.
+- A: Instagram profile.
+- L: Contact page.
+
+Below the keys is a space bar for marbling ink: press, hold or drag to mix the colours. Hovering or focusing a key replaces the introduction with a short description of that key.
+
+## Motion studies
+
+- **Glass Study**: Light, refraction and slow movement across soft glass forms.
+- **Paper Tide**: Marbled inks blooming and folding into one another on water.
+- **Light Atlas**: Pastel planes drifting through a quiet, bright studio.
+
 ## Education
 
 - **Dr. Subhash University**: Bachelor's, 3rd Semester (2024 - Present)
