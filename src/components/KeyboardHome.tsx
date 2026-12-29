@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, MouseEvent, PointerEvent } from 'react';
 import { PROFILE, SOCIALS } from '../data/portfolio';
+import { playKeyboardRun, playKeyNote, playSpaceNote } from '../lib/piano';
 
 const KEYS = [
   {
@@ -54,6 +55,8 @@ const KEYS = [
   },
 ];
 
+type KeyItem = (typeof KEYS)[number];
+
 const SOCIAL_PATHS: Record<string, string> = {
   GitHub:
     'M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.15c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z',
@@ -67,11 +70,14 @@ export default function KeyboardHome() {
   const [active, setActive] = useState<string | null>(null);
   const [ripples, setRipples] = useState<{ id: number; x: number; y: number }[]>([]);
   const jumpTimer = useRef<number | null>(null);
+  const navTimer = useRef<number | null>(null);
+  const rippleId = useRef(0);
   const keysRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     return () => {
       if (jumpTimer.current) window.clearTimeout(jumpTimer.current);
+      if (navTimer.current) window.clearTimeout(navTimer.current);
     };
   }, []);
 
@@ -93,11 +99,29 @@ export default function KeyboardHome() {
     jumpTimer.current = window.setTimeout(() => keys.classList.remove('jump'), 1000);
   };
 
+  const onKeyClick = (event: MouseEvent<HTMLAnchorElement>, key: KeyItem) => {
+    if (key.external) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    const href = key.href;
+    if (navTimer.current) window.clearTimeout(navTimer.current);
+    navTimer.current = window.setTimeout(() => {
+      navTimer.current = null;
+      window.location.assign(href);
+    }, 170);
+  };
+
+  const onPhotoClick = () => {
+    playKeyboardRun();
+    playKeys();
+  };
+
   const addRipple = (event: MouseEvent<HTMLButtonElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX ? event.clientX - rect.left : rect.width / 2;
     const y = event.clientY ? event.clientY - rect.top : rect.height / 2;
-    const id = Date.now() + Math.random();
+    rippleId.current += 1;
+    const id = rippleId.current;
     setRipples((current) => [...current.slice(-4), { id, x, y }]);
   };
 
@@ -145,7 +169,7 @@ export default function KeyboardHome() {
           className="photo"
           type="button"
           aria-label="Dimpal Sondarva, play all six keys"
-          onClick={playKeys}
+          onClick={onPhotoClick}
         >
           <img src="/avatar.svg" width={480} height={480} alt="Dimpal Sondarva" />
         </button>
@@ -162,8 +186,15 @@ export default function KeyboardHome() {
               aria-label={`${key.title}, ${key.sub}`}
               onPointerEnter={(event) => pointerEnter(event, key.letter)}
               onPointerLeave={() => setActive(null)}
+              onPointerDown={(event) => {
+                if (event.button === 0) playKeyNote(key.letter);
+              }}
+              onKeyDown={(event) => {
+                if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) playKeyNote(key.letter);
+              }}
               onFocus={(event) => focusKey(event, key.letter)}
               onBlur={() => setActive(null)}
+              onClick={(event) => onKeyClick(event, key)}
             >
               <span className="key-letter">{key.letter}</span>
             </a>
@@ -199,6 +230,12 @@ export default function KeyboardHome() {
             aria-label="Space, just for pressing"
             onPointerEnter={(event) => pointerEnter(event, 'space')}
             onPointerLeave={() => setActive(null)}
+            onPointerDown={(event) => {
+              if (event.button === 0) playSpaceNote();
+            }}
+            onKeyDown={(event) => {
+              if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) playSpaceNote();
+            }}
             onFocus={(event) => focusKey(event, 'space')}
             onBlur={() => setActive(null)}
             onClick={addRipple}
