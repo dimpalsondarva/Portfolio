@@ -256,10 +256,7 @@ export default function KeyboardHome() {
               />
             ))}
           </button>
-          <div className="label">
-            Smooth music
-            <span>{musicOn ? 'Playing, press to stop' : 'Press to play'}</span>
-          </div>
+          <div className="label">Press</div>
         </div>
       </div>
     </div>
