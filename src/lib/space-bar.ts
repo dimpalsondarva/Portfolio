@@ -1,5 +1,5 @@
 import { playBarChime } from './chime';
-import { createTarget, openGL, type CompiledProgram, type GL, type GLKit, type RenderTarget } from './webgl';
+import { createTarget, cssColor, openGL, type CompiledProgram, type GL, type GLKit, type RenderTarget } from './webgl';
 
 const DROPS = 8;
 const MODES = 6;
@@ -168,11 +168,24 @@ uniform float uLight;
 uniform float uGrown;
 uniform float uWave[${MODES}];
 uniform vec3 uPoke;
-uniform vec3 uPage;
+uniform vec4 uViewport;
+uniform vec3 uShadeA;
+uniform vec3 uShadeB;
+uniform vec3 uShadeC;
+uniform vec3 uShadeD;
 uniform sampler2D uInk;
 uniform sampler2D uSoft;
 
 ${CAMERA_GLSL}
+vec3 pageShade(vec2 uv) {
+  vec2 q = (uv - vec2(0.5, 0.36)) / vec2(1.25, 0.9);
+  float t = clamp(length(q), 0.0, 1.0);
+  vec3 c = uShadeA;
+  c = mix(c, uShadeB, clamp(t / 0.38, 0.0, 1.0));
+  c = mix(c, uShadeC, clamp((t - 0.38) / 0.30, 0.0, 1.0));
+  c = mix(c, uShadeD, clamp((t - 0.68) / 0.32, 0.0, 1.0));
+  return c;
+}
 const float ROUND = 0.16;
 
 float riseAt(float x) {
@@ -270,13 +283,15 @@ vec4 lookBar(vec2 at) {
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uSharp - gl_FragCoord.y) / uSharp;
+  vec2 pageUv = (uViewport.xy + px) / uViewport.zw;
+  vec3 page = pageShade(pageUv);
   vec2 at = (px - uStand) / uUnit;
   vec2 table = vec2(at.x, at.y / CAM_C);
   float close = sdRounded2(table - vec2(0.01, 0.02), uHalf, 0.2);
   float thrown = sdRounded2(table - vec2(0.07, 0.12) * uGrown - uLean * 0.4, uHalf - 0.04, 0.2);
   vec2 softUv = clamp((table - vec2(0.07, 0.16)) / uHalf * 0.5 + 0.5, 0.02, 0.98);
   vec3 through = pow(texture2D(uSoft, softUv).rgb, vec3(2.2));
-  vec3 ground = pow(uPage, vec3(2.2));
+  vec3 ground = pow(page, vec3(2.2));
   ground *= 1.0 - uGrown * 0.62 * exp(-max(close, 0.0) * 26.0) * (1.0 - through * 0.5);
   float spill = uGrown * (0.45 + 0.3 * uLight) * smoothstep(0.3, -0.14, thrown);
   ground += through * spill * 0.08;
@@ -288,7 +303,7 @@ void main() {
     vec4 sum = lookBar(at + nudge) + lookBar(at - nudge);
     colour = colour * (1.0 - sum.a * 0.5) + sum.rgb * 0.5;
   }
-  colour += (hash12(px) - 0.5) / 255.0 * smoothstep(0.0, 0.004, distance(colour, pow(uPage, vec3(0.4545))));
+  colour += (hash12(px) - 0.5) / 255.0 * smoothstep(0.0, 0.004, distance(colour, pow(page, vec3(0.4545))));
   gl_FragColor = vec4(colour, 1.0);
 }`;
 
@@ -386,7 +401,7 @@ export class SpaceBarRenderer {
   private slowMark: number | undefined;
   private area = { x: 0, y: 0, width: 1, height: 1 };
   private stand = [0, 0];
-  private page: [number, number, number] = [0.11, 0.11, 0.106];
+  private viewport: [number, number, number, number] = [0, 0, 1, 1];
 
   private wave: WaveMode[] = [];
   private side = { x: 0, vx: 0, z: 0, vz: 0 };
@@ -472,8 +487,15 @@ export class SpaceBarRenderer {
     this.seen = createTarget(gl, SIM_W, SIM_H, PAPER);
     this.small = createTarget(gl, BLUR_W, BLUR_H, PAPER);
 
-    const page = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);
-    if (page) this.page = page.slice(0, 3).map((part) => Number(part) / 255) as [number, number, number];
+    const shadeA = cssColor('--shade-a', [0.173, 0.173, 0.165]);
+    const shadeB = cssColor('--shade-b', [0.129, 0.129, 0.125]);
+    const shadeC = cssColor('--shade-c', [0.09, 0.09, 0.086]);
+    const shadeD = cssColor('--shade-d', [0.055, 0.055, 0.051]);
+    gl.useProgram(this.glassProgram.program);
+    gl.uniform3f(this.glassProgram.at('uShadeA'), shadeA[0], shadeA[1], shadeA[2]);
+    gl.uniform3f(this.glassProgram.at('uShadeB'), shadeB[0], shadeB[1], shadeB[2]);
+    gl.uniform3f(this.glassProgram.at('uShadeC'), shadeC[0], shadeC[1], shadeC[2]);
+    gl.uniform3f(this.glassProgram.at('uShadeD'), shadeD[0], shadeD[1], shadeD[2]);
 
     this.measure();
     this.bind();
@@ -778,6 +800,13 @@ export class SpaceBarRenderer {
     const own = this.button.getBoundingClientRect();
     if (area.width < 1 || area.height < 1 || own.width < 1) return;
     this.area = { x: area.x, y: area.y, width: area.width, height: area.height };
+    const bodyBox = document.body.getBoundingClientRect();
+    this.viewport = [
+      area.x + window.scrollX,
+      area.y + window.scrollY,
+      Math.max(bodyBox.width, 1),
+      Math.max(bodyBox.height, 1),
+    ];
     this.unit = own.height / BAR_SCREEN_HEIGHT;
     this.halfW = own.width / this.unit / 2;
     this.stand = [own.x - area.x + own.width / 2, own.bottom - area.y - this.unit * HALF_DEPTH * CAM_C];
@@ -1037,7 +1066,7 @@ export class SpaceBarRenderer {
       new Float32Array(this.wave.map((mode) => mode.at)),
     );
     gl.uniform3f(g.at('uPoke'), this.dent.x, this.dent.z, this.dent.y);
-    gl.uniform3f(g.at('uPage'), this.page[0], this.page[1], this.page[2]);
+    gl.uniform4f(g.at('uViewport'), this.viewport[0], this.viewport[1], this.viewport[2], this.viewport[3]);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     this.needsDraw = false;

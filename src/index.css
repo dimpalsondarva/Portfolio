@@ -18,6 +18,10 @@
 :root {
   color-scheme: dark;
   --page: #1c1c1b;
+  --shade-a: #2c2c2a;
+  --shade-b: #212120;
+  --shade-c: #171716;
+  --shade-d: #0e0e0d;
   --ink: #f3f3ef;
   --soft: #a8a7a1;
   --line: rgb(255 255 255 / 0.12);
@@ -30,14 +34,23 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html {
-  background: var(--page);
+  background: var(--shade-d);
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 84px;
 }
 body {
   min-height: 100svh;
-  background: var(--page);
+  background-color: var(--shade-b);
+  background-image: radial-gradient(
+    125% 90% at 50% 36%,
+    var(--shade-a) 0%,
+    var(--shade-b) 38%,
+    var(--shade-c) 68%,
+    var(--shade-d) 100%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   color: var(--ink);
   font: 500 16px/24px 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;

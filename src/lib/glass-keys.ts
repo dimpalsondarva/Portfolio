@@ -1,6 +1,6 @@
 import type { KeyDef } from '../data/portfolio';
 import { playKeyChime } from './chime';
-import { blankTexture, openGL, uploadImageTexture, type CompiledProgram, type GL, type GLKit } from './webgl';
+import { blankTexture, cssColor, openGL, uploadImageTexture, type CompiledProgram, type GL, type GLKit } from './webgl';
 
 const TAU = Math.PI * 2;
 
@@ -528,7 +528,11 @@ uniform float uUnit;
 uniform vec2 uKeyPos[KEY_COUNT];
 uniform vec4 uPose[KEY_COUNT];
 uniform vec2 uHand;
-uniform vec3 uPage;
+uniform vec4 uViewport;
+uniform vec3 uShadeA;
+uniform vec3 uShadeB;
+uniform vec3 uShadeC;
+uniform vec3 uShadeD;
 uniform sampler2D uInside;
 uniform sampler2D uGlyphs;
 
@@ -542,6 +546,16 @@ float hash12(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
   p += dot(p, p + 45.32);
   return fract(p.x * p.y);
+}
+
+vec3 pageShade(vec2 uv) {
+  vec2 q = (uv - vec2(0.5, 0.36)) / vec2(1.25, 0.9);
+  float t = clamp(length(q), 0.0, 1.0);
+  vec3 c = uShadeA;
+  c = mix(c, uShadeB, clamp(t / 0.38, 0.0, 1.0));
+  c = mix(c, uShadeC, clamp((t - 0.38) / 0.30, 0.0, 1.0));
+  c = mix(c, uShadeD, clamp((t - 0.68) / 0.32, 0.0, 1.0));
+  return c;
 }
 
 float softBox(vec2 p, vec2 at, vec2 halfSize, float feather) {
@@ -696,7 +710,9 @@ vec4 shadeKey(int id, vec2 at, vec4 pose) {
 
 void main() {
   vec2 px = vec2(gl_FragCoord.x, uRes.y * uSharp - gl_FragCoord.y) / uSharp;
-  vec3 ground = pow(uPage, vec3(2.2));
+  vec2 pageUv = (uViewport.xy + px) / uViewport.zw;
+  vec3 page = pageShade(pageUv);
+  vec3 ground = pow(page, vec3(2.2));
   int id = 0;
   float near = 1e9;
   vec2 at = vec2(0.0);
@@ -728,7 +744,7 @@ void main() {
     vec4 sum = shadeKey(id, at + nudge, pose) + shadeKey(id, at - nudge, pose);
     colour = colour * (1.0 - sum.a * 0.5) + sum.rgb * 0.5;
   }
-  colour += (hash12(px) - 0.5) / 255.0 * smoothstep(0.0, 0.004, distance(colour, pow(uPage, vec3(0.4545))));
+  colour += (hash12(px) - 0.5) / 255.0 * smoothstep(0.0, 0.004, distance(colour, pow(page, vec3(0.4545))));
   gl_FragColor = vec4(colour, 1.0);
 }`;
 }
@@ -894,9 +910,14 @@ export class KeysRenderer {
     );
     void blankTexture;
 
-    const page = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g);
-    const rgb = page ? page.slice(0, 3).map((part) => Number(part) / 255) : [0.11, 0.11, 0.106];
-    gl.uniform3f(this.program.at('uPage'), rgb[0], rgb[1], rgb[2]);
+    const shadeA = cssColor('--shade-a', [0.173, 0.173, 0.165]);
+    const shadeB = cssColor('--shade-b', [0.129, 0.129, 0.125]);
+    const shadeC = cssColor('--shade-c', [0.09, 0.09, 0.086]);
+    const shadeD = cssColor('--shade-d', [0.055, 0.055, 0.051]);
+    gl.uniform3f(this.program.at('uShadeA'), shadeA[0], shadeA[1], shadeA[2]);
+    gl.uniform3f(this.program.at('uShadeB'), shadeB[0], shadeB[1], shadeB[2]);
+    gl.uniform3f(this.program.at('uShadeC'), shadeC[0], shadeC[1], shadeC[2]);
+    gl.uniform3f(this.program.at('uShadeD'), shadeD[0], shadeD[1], shadeD[2]);
 
     this.measure();
     this.bind();
@@ -1160,6 +1181,14 @@ export class KeysRenderer {
     this.canvas.height = Math.max(1, Math.round(tall * this.sharp));
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     this.gl.uniform2f(this.program.at('uRes'), wide, tall);
+    const bodyBox = document.body.getBoundingClientRect();
+    this.gl.uniform4f(
+      this.program.at('uViewport'),
+      box.x + window.scrollX,
+      box.y + window.scrollY,
+      Math.max(bodyBox.width, 1),
+      Math.max(bodyBox.height, 1),
+    );
     this.gl.uniform1f(this.program.at('uSharp'), this.sharp);
 
     const first = this.els[0]?.getBoundingClientRect();

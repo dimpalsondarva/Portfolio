@@ -87,6 +87,30 @@ export interface RenderTarget {
   height: number;
 }
 
+/** Reads a CSS custom property colour as normalized RGB, with a fallback. */
+export function cssColor(variable: string, fallback: [number, number, number]): [number, number, number] {
+  const raw = getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(raw);
+  if (hex) {
+    const value =
+      hex[1].length === 3
+        ? hex[1]
+            .split('')
+            .map((part) => part + part)
+            .join('')
+        : hex[1];
+    return [0, 2, 4].map((at) => parseInt(value.slice(at, at + 2), 16) / 255) as [number, number, number];
+  }
+  const rgb = /^rgba?\(([^)]+)\)$/i.exec(raw);
+  if (rgb) {
+    const parts = rgb[1].split(/[\s,/]+/).map(Number);
+    if (parts.length >= 3 && parts.slice(0, 3).every(Number.isFinite)) {
+      return [parts[0] / 255, parts[1] / 255, parts[2] / 255];
+    }
+  }
+  return fallback;
+}
+
 /** Creates an off-screen RGBA8 texture and framebuffer of the given pixel size. */
 export function createTarget(gl: GL, width: number, height: number, clear?: number[]): RenderTarget {
   const texture = gl.createTexture() as WebGLTexture;
