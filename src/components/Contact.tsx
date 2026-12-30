@@ -37,13 +37,13 @@ export default function Contact({ showHeading = true }: { showHeading?: boolean 
         <h3>Let&apos;s connect.</h3>
         <p className="muted">Reach out for collaboration, opportunities, or just to say hi.</p>
         <div className="socials">
-          {SOCIALS.map((s, i) => (
+          {SOCIALS.map((s) => (
             <a
               key={s.label}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`btn ${i === 1 ? 'btn-dark' : 'btn-light'}`}
+              className="btn"
             >
               {iconFor(s.label)}
               {s.label}

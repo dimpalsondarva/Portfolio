@@ -931,10 +931,10 @@ export class KeysRenderer {
     );
     void blankTexture;
 
-    const shadeA = cssColor('--shade-a', [0.173, 0.173, 0.165]);
-    const shadeB = cssColor('--shade-b', [0.129, 0.129, 0.125]);
-    const shadeC = cssColor('--shade-c', [0.09, 0.09, 0.086]);
-    const shadeD = cssColor('--shade-d', [0.055, 0.055, 0.051]);
+    const shadeA = cssColor('--shade-a', [0.149, 0.149, 0.149]);
+    const shadeB = cssColor('--shade-b', [0.106, 0.106, 0.106]);
+    const shadeC = cssColor('--shade-c', [0.067, 0.067, 0.067]);
+    const shadeD = cssColor('--shade-d', [0.031, 0.031, 0.031]);
     gl.uniform3f(this.program.at('uShadeA'), shadeA[0], shadeA[1], shadeA[2]);
     gl.uniform3f(this.program.at('uShadeB'), shadeB[0], shadeB[1], shadeB[2]);
     gl.uniform3f(this.program.at('uShadeC'), shadeC[0], shadeC[1], shadeC[2]);

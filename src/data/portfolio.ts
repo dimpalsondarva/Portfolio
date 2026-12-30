@@ -320,8 +320,8 @@ export const BOX_PANELS: Record<string, BoxPanel[]> = {
       meta: 'GitHub • LinkedIn • Instagram • X',
       description: 'Find Dimpal Sondarva across the web.',
       details: [
-        { label: 'GitHub', value: 'github.com/dimpalsondarva' },
-        { label: 'LinkedIn', value: 'linkedin.com/in/dimpal-sondarva' },
+        { label: 'GitHub', value: '@dimpalsondarva' },
+        { label: 'LinkedIn', value: 'Dimpal Sondarva' },
         { label: 'Instagram', value: '@dimpal__.11' },
         { label: 'X', value: '@Dimpal_Sondarva' },
       ],
@@ -335,8 +335,8 @@ export const BOX_PANELS: Record<string, BoxPanel[]> = {
       description:
         'Open to internships, collaboration and mentorship. Reach out on GitHub, LinkedIn, Instagram or X, or send a note through the contact page.',
       details: [
-        { label: 'GitHub', value: 'github.com/dimpalsondarva' },
-        { label: 'LinkedIn', value: 'linkedin.com/in/dimpal-sondarva' },
+        { label: 'GitHub', value: '@dimpalsondarva' },
+        { label: 'LinkedIn', value: 'Dimpal Sondarva' },
         { label: 'Instagram', value: '@dimpal__.11' },
         { label: 'X', value: '@Dimpal_Sondarva' },
       ],
