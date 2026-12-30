@@ -178,7 +178,7 @@ export default function KeyDialog({ open, keyDef, onClose }: KeyDialogProps) {
             <div className={`box-stage${paused ? ' is-paused' : ''}`}>
               <canvas ref={artRef} className="box-art" aria-hidden="true" />
               <div className="box-scrim" aria-hidden="true" />
-              <div className="box-panel">
+              <div className="box-panel" key={`${slide.keyDef.id}-${index}`}>
                 <p className="box-kicker">
                   <span className="box-letter" aria-hidden="true">
                     {slide.keyDef.letter}
