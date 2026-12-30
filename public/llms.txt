@@ -6,7 +6,7 @@
 
 - [Dimpal Sondarva: Student Portfolio](https://www.dimpalsondarva.in/): Interactive home page with a short introduction, a portrait, six glass keys spelling DIMPAL, a marbling space bar, motion studies and social links.
 - [About Dimpal Sondarva](https://www.dimpalsondarva.in/about/): Background, education at Dr. Subhash University, skills and projects.
-- [Contact Dimpal Sondarva](https://www.dimpalsondarva.in/contact/): GitHub, LinkedIn and Instagram links for internships, collaboration and mentorship.
+- [Contact Dimpal Sondarva](https://www.dimpalsondarva.in/contact/): GitHub, LinkedIn, Instagram and X links for internships, collaboration and mentorship.
 
 ## Home page keys
 
@@ -14,7 +14,7 @@
 - I: Education at Dr. Subhash University.
 - M: Motion, opens the film gallery with three short original studies.
 - P: Projects, including Personal Portfolio v2.
-- A: Instagram profile.
+- A: Instagram and social profiles.
 - L: Contact page.
 
 ## Profiles
@@ -22,3 +22,4 @@
 - [GitHub](https://github.com/dimpalsondarva)
 - [LinkedIn](https://www.linkedin.com/in/dimpal-sondarva)
 - [Instagram](https://www.instagram.com/dimpal__.11)
+- [X](https://x.com/Dimpal_Sondarva)

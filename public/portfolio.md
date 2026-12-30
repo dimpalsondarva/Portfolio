@@ -16,7 +16,7 @@ The home page is a quiet studio scene built around six glass keys that spell DIM
 - I: Education at Dr. Subhash University.
 - M: Motion, opens a gallery of three short original films.
 - P: Projects, including Personal Portfolio v2.
-- A: Instagram profile.
+- A: Instagram and social profiles.
 - L: Contact page.
 
 Below the keys is a space bar for marbling ink: press, hold or drag to mix the colours. Hovering or focusing a key replaces the introduction with a short description of that key.
@@ -51,6 +51,7 @@ Reach out for collaboration, opportunities, or just to say hi.
 - [GitHub](https://github.com/dimpalsondarva)
 - [LinkedIn](https://www.linkedin.com/in/dimpal-sondarva)
 - [Instagram](https://www.instagram.com/dimpal__.11)
+- [X](https://x.com/Dimpal_Sondarva)
 
 ## Pages
 

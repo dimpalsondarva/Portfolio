@@ -48,7 +48,7 @@ export const PROFILE = {
   role: '3rd Semester Student',
   university: 'Dr. Subhash University',
   location: 'Gujarat, India',
-  portrait: '/portrait.svg',
+  portrait: '/dimpal.jpeg',
   tagline:
     'Student at Dr. Subhash University, learning, building, and crafting clean, thoughtful work.',
   intro:
@@ -60,7 +60,7 @@ export const PROFILE = {
   aboutPageIntro:
     'Dimpal Sondarva is a 3rd-semester student at Dr. Subhash University in Gujarat, India, learning React, TypeScript and modern web design. Read about the background, education and skills below.',
   contactPageIntro:
-    'Contact Dimpal Sondarva about internships, collaboration or mentorship through GitHub, LinkedIn or Instagram.',
+    'Contact Dimpal Sondarva about internships, collaboration or mentorship through GitHub, LinkedIn, Instagram or X.',
   aboutLead:
     "I'm Dimpal Sondarva, a 3rd-semester student at Dr. Subhash University. I keep things simple, clean, and intentional. This portfolio reflects exactly that.",
   aboutBody:
@@ -71,6 +71,7 @@ export const SOCIALS: Social[] = [
   { label: 'GitHub', href: 'https://github.com/dimpalsondarva' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dimpal-sondarva' },
   { label: 'Instagram', href: 'https://www.instagram.com/dimpal__.11' },
+  { label: 'X', href: 'https://x.com/Dimpal_Sondarva' },
 ];
 
 export const KEYS: KeyDef[] = [
@@ -148,7 +149,7 @@ export const KEYS: KeyDef[] = [
     href: '/contact/',
     saysTitle: 'Contact',
     says:
-      'Open to internships, collaboration and mentorship. Reach out on GitHub, LinkedIn or Instagram, or send a note through the contact page.',
+      'Open to internships, collaboration and mentorship. Reach out on GitHub, LinkedIn, Instagram or X, or send a note through the contact page.',
     motif: 'rays',
     palette: { base: '#271301', colors: ['#ffc454', '#ffe8a8', '#b16b19', '#fff7df'] },
     tone: 'light',
@@ -222,3 +223,135 @@ export const PROJECTS: Project[] = [
     status: 'Coming Soon',
   },
 ];
+
+export interface BoxDetail {
+  label: string;
+  value: string;
+}
+
+export interface BoxLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface BoxPanel {
+  title: string;
+  meta: string;
+  description: string;
+  details: BoxDetail[];
+  link: BoxLink;
+}
+
+/** Detail panels shown in the home dialog for every key except Motion (which shows FILMS). */
+export const BOX_PANELS: Record<string, BoxPanel[]> = {
+  d: [
+    {
+      title: 'About',
+      meta: 'Dimpal Sondarva • 3rd Semester Student',
+      description: PROFILE.aboutLead,
+      details: [
+        { label: 'Role', value: PROFILE.role },
+        { label: 'University', value: PROFILE.university },
+        { label: 'Location', value: PROFILE.location },
+      ],
+      link: { label: 'About page', href: '/about/' },
+    },
+    {
+      title: 'Skills',
+      meta: 'What I use and what I am learning next',
+      description: PROFILE.aboutBody,
+      details: SKILLS.map((group) => ({ label: group.title, value: group.items })),
+      link: { label: 'Skills page', href: '/about/#skills' },
+    },
+  ],
+  i: [
+    {
+      title: 'Education',
+      meta: 'Dr. Subhash University • 2024 – Present',
+      description:
+        "Bachelor's, 3rd semester at Dr. Subhash University in Gujarat, India. Building foundations in computer studies, design thinking and the web.",
+      details: [
+        { label: 'Degree', value: "Bachelor's, 3rd Semester" },
+        { label: 'University', value: PROFILE.university },
+        { label: 'Location', value: PROFILE.location },
+        { label: 'Status', value: 'Currently pursuing' },
+      ],
+      link: { label: 'Education page', href: '/about/#education' },
+    },
+    {
+      title: 'Learning',
+      meta: 'Computer studies • Design thinking • Web',
+      description:
+        'I enjoy learning new tools, improving a little every day, and turning ideas into minimal, functional experiences.',
+      details: [
+        { label: 'Foundation', value: 'Computer studies & design thinking' },
+        { label: 'Building with', value: 'React, TypeScript & modern web design' },
+        { label: 'Learning next', value: 'Responsive Design • UI Basics • Python' },
+      ],
+      link: { label: 'About page', href: '/about/' },
+    },
+  ],
+  p: PROJECTS.map((project) => ({
+    title: project.title,
+    meta: `${project.status} • ${project.stack}`,
+    description: project.description,
+    details: [
+      { label: 'Status', value: project.status },
+      { label: 'Stack', value: project.stack },
+    ],
+    link: { label: 'Projects page', href: '/about/#projects' },
+  })),
+  a: [
+    {
+      title: 'Instagram',
+      meta: '@dimpal__.11 • Opens in a new tab',
+      description:
+        'Design experiments, layouts and everyday learning, posted as I go. Opens Instagram in a new tab.',
+      details: [
+        { label: 'Handle', value: '@dimpal__.11' },
+        { label: 'Posted', value: 'Design experiments, layouts & everyday learning' },
+        { label: 'Platform', value: 'Instagram' },
+      ],
+      link: { label: 'Open Instagram', href: 'https://www.instagram.com/dimpal__.11', external: true },
+    },
+    {
+      title: 'Socials',
+      meta: 'GitHub • LinkedIn • Instagram • X',
+      description: 'Find Dimpal Sondarva across the web.',
+      details: [
+        { label: 'GitHub', value: 'github.com/dimpalsondarva' },
+        { label: 'LinkedIn', value: 'linkedin.com/in/dimpal-sondarva' },
+        { label: 'Instagram', value: '@dimpal__.11' },
+        { label: 'X', value: '@Dimpal_Sondarva' },
+      ],
+      link: { label: 'Open X', href: 'https://x.com/Dimpal_Sondarva', external: true },
+    },
+  ],
+  l: [
+    {
+      title: 'Contact',
+      meta: "Let's talk • Open to internships, collaboration & mentorship",
+      description:
+        'Open to internships, collaboration and mentorship. Reach out on GitHub, LinkedIn, Instagram or X, or send a note through the contact page.',
+      details: [
+        { label: 'GitHub', value: 'github.com/dimpalsondarva' },
+        { label: 'LinkedIn', value: 'linkedin.com/in/dimpal-sondarva' },
+        { label: 'Instagram', value: '@dimpal__.11' },
+        { label: 'X', value: '@Dimpal_Sondarva' },
+      ],
+      link: { label: 'Contact page', href: '/contact/' },
+    },
+    {
+      title: 'Say hello',
+      meta: 'Collaboration • Opportunities • Mentorship',
+      description: 'Reach out for collaboration, opportunities, or just to say hi.',
+      details: [
+        { label: 'Based in', value: PROFILE.location },
+        { label: 'Open to', value: 'Internships, collaboration & mentorship' },
+        { label: 'Reach out', value: 'GitHub, LinkedIn, Instagram or X' },
+      ],
+      link: { label: 'Contact page', href: '/contact/' },
+    },
+  ],
+};

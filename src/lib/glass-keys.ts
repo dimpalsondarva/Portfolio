@@ -435,6 +435,35 @@ function drawRays(c: Ctx) {
   }
 }
 
+const MOTIF_PAINTERS: Record<KeyDef['motif'], (ctx: Ctx) => void> = {
+  orb: drawOrb,
+  sun: drawSun,
+  tiles: drawTiles,
+  grid: drawGrid,
+  petals: drawPetals,
+  rays: drawRays,
+};
+
+/** Paint one key's artwork into a 16:9 canvas; used as the stage of the home detail dialog. */
+export function paintKeyArtwork(canvas: HTMLCanvasElement, key: Pick<KeyDef, 'motif'>) {
+  const width = 1280;
+  const height = 720;
+  canvas.width = width;
+  canvas.height = height;
+  const c = canvas.getContext('2d');
+  if (!c) return;
+  const scale = Math.max(width / 512, height / 512);
+  c.clearRect(0, 0, width, height);
+  c.save();
+  c.beginPath();
+  c.rect(0, 0, width, height);
+  c.clip();
+  c.translate((width - 512 * scale) / 2, (height - 512 * scale) / 2);
+  c.scale(scale, scale);
+  (MOTIF_PAINTERS[key.motif] ?? drawOrb)(c);
+  c.restore();
+}
+
 function paintInsideAtlas(keys: KeyDef[]): HTMLCanvasElement {
   const side = 512;
   const canvas = document.createElement('canvas');
@@ -442,21 +471,13 @@ function paintInsideAtlas(keys: KeyDef[]): HTMLCanvasElement {
   canvas.height = side;
   const c = canvas.getContext('2d');
   if (!c) return canvas;
-  const motifPainters: Record<KeyDef['motif'], (ctx: Ctx) => void> = {
-    orb: drawOrb,
-    sun: drawSun,
-    tiles: drawTiles,
-    grid: drawGrid,
-    petals: drawPetals,
-    rays: drawRays,
-  };
   keys.forEach((key, index) => {
     c.save();
     c.translate(index * side, 0);
     c.beginPath();
     c.rect(0, 0, side, side);
     c.clip();
-    (motifPainters[key.motif] ?? drawOrb)(c);
+    (MOTIF_PAINTERS[key.motif] ?? drawOrb)(c);
     c.restore();
   });
   return canvas;

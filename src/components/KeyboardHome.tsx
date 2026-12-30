@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FocusEvent, KeyboardEvent, PointerEvent } from 'react';
-import { FILMS, KEYS, PROFILE, SOCIALS, SPACE_SAYS } from '../data/portfolio';
+import { KEYS, PROFILE, SOCIALS, SPACE_SAYS } from '../data/portfolio';
+import type { KeyDef } from '../data/portfolio';
 import { playJumpChimes } from '../lib/chime';
 import { mountHomeScene, type HomeScene } from '../lib/scene';
-import FilmDialog from './FilmDialog';
+import KeyDialog from './KeyDialog';
 
 const SOCIAL_PATHS: Record<string, string> = {
   GitHub:
@@ -12,11 +13,13 @@ const SOCIAL_PATHS: Record<string, string> = {
     'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
   Instagram:
     'M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.8 3.8 0 0 1-1.38-.9 3.8 3.8 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 1.8c-3.15 0-3.5.01-4.74.07-1.14.05-1.76.24-2.17.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.17C2.4 8.5 2.4 8.85 2.4 12s0 3.5.06 4.74c.05 1.14.24 1.76.4 2.17.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.17.4 1.24.06 1.59.06 4.74.06s3.5 0 4.74-.06c1.14-.05 1.76-.24 2.17-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.17.06-1.24.06-1.59.06-4.74s0-3.5-.06-4.74c-.05-1.14-.24-1.76-.4-2.17a3.6 3.6 0 0 0-.88-1.35 3.6 3.6 0 0 0-1.35-.88c-.41-.16-1.03-.35-2.17-.4C15.5 4.01 15.15 4 12 4Zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.15-2.1a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z',
+  X: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z',
 };
 
 export default function KeyboardHome() {
   const [preview, setPreview] = useState<string | null>(null);
-  const [filmsOpen, setFilmsOpen] = useState(false);
+  const [activeKeyId, setActiveKeyId] = useState<string | null>(null);
+  const activeKey = activeKeyId ? KEYS.find((key) => key.id === activeKeyId) ?? null : null;
 
   const rootRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -29,8 +32,8 @@ export default function KeyboardHome() {
   const fallbackCount = useRef(0);
 
   useEffect(() => {
-    modalOpenRef.current = filmsOpen;
-  }, [filmsOpen]);
+    modalOpenRef.current = activeKey !== null;
+  }, [activeKey]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -95,14 +98,13 @@ export default function KeyboardHome() {
     sceneRef.current?.pressKey(index, false);
   };
 
-  const openFilms = () => {
-    const filmIndex = Math.max(0, KEYS.findIndex((key) => key.action === 'films'));
-    sceneRef.current?.pressKey(filmIndex, false);
-    setFilmsOpen(true);
+  const openKey = (index: number, key: KeyDef) => {
+    sceneRef.current?.pressKey(index, false);
+    setActiveKeyId(key.id);
   };
 
-  const closeFilms = () => {
-    setFilmsOpen(false);
+  const closeKey = () => {
+    setActiveKeyId(null);
   };
 
   const onPortraitClick = () => {
@@ -179,46 +181,28 @@ export default function KeyboardHome() {
           aria-label={`${PROFILE.name}, play all six keys`}
           onClick={onPortraitClick}
         >
-          <img src={PROFILE.portrait} width={480} height={480} alt={PROFILE.name} />
+          <img src={PROFILE.portrait} width={516} height={725} alt={PROFILE.name} />
         </button>
       </div>
 
       <ul className="keys" ref={listRef}>
         {KEYS.map((key, index) => (
           <li key={key.letter} style={{ '--i': index } as CSSProperties}>
-            {key.action === 'films' ? (
-              <button
-                className="key"
-                type="button"
-                data-letter={key.letter}
-                aria-label={`${key.title}, ${key.sub}`}
-                onClick={openFilms}
-                onPointerEnter={(event) => enter(event, key.letter)}
-                onPointerLeave={() => leave(key.letter)}
-                onFocus={(event) => focus(event, key.letter)}
-                onBlur={() => blur(key.letter)}
-                onKeyDown={(event) => keyDown(event, index)}
-                onKeyUp={(event) => keyUp(event, index)}
-              >
-                {key.letter}
-              </button>
-            ) : (
-              <a
-                className="key"
-                href={key.href}
-                data-letter={key.letter}
-                aria-label={`${key.title}, ${key.sub}`}
-                {...(key.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                onPointerEnter={(event) => enter(event, key.letter)}
-                onPointerLeave={() => leave(key.letter)}
-                onFocus={(event) => focus(event, key.letter)}
-                onBlur={() => blur(key.letter)}
-                onKeyDown={(event) => keyDown(event, index)}
-                onKeyUp={(event) => keyUp(event, index)}
-              >
-                {key.letter}
-              </a>
-            )}
+            <button
+              className="key"
+              type="button"
+              data-letter={key.letter}
+              aria-label={`${key.title}, ${key.sub}. Open details`}
+              onClick={() => openKey(index, key)}
+              onPointerEnter={(event) => enter(event, key.letter)}
+              onPointerLeave={() => leave(key.letter)}
+              onFocus={(event) => focus(event, key.letter)}
+              onBlur={() => blur(key.letter)}
+              onKeyDown={(event) => keyDown(event, index)}
+              onKeyUp={(event) => keyUp(event, index)}
+            >
+              {key.letter}
+            </button>
             <div className="label">
               {key.title}
               <span>{key.sub}</span>
@@ -266,7 +250,7 @@ export default function KeyboardHome() {
         </div>
       </div>
 
-      <FilmDialog open={filmsOpen} films={FILMS} onClose={closeFilms} />
+      <KeyDialog open={activeKey !== null} keyDef={activeKey} onClose={closeKey} />
     </div>
   );
 }
